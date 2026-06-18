@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { ZodSchema, ZodError } from "zod";
-import { BadRequestError } from "../utils/index.js";
+import { BadRequestError } from "@/utils/errors/index.js";
 
 export const validate =
   (schema: ZodSchema) =>

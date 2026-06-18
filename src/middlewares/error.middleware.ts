@@ -17,7 +17,7 @@ export const errorMiddleware = (
   // Known Errors (ApiError and its subclasses like NotFoundError)
   if (err instanceof ApiError) {
     // Log error on server
-    logger.error(err.message, err.errors);
+    logger.error(err.errors ?? null, err.message);
     return ApiResponse.error(res, err.message, err.statusCode, err.errors);
   }
 

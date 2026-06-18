@@ -1,4 +1,4 @@
-import { ConflictError } from "../utils/index.js";
+import { ConflictError } from "@/utils/errors/index.js";
 import { users } from "../data/users.js";
 import { CreateUserType } from "../validators/user.validator.js";
 import { User } from "../types/user.type.js";

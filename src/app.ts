@@ -4,13 +4,18 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import morgan from "morgan";
+import { ApiResponse } from "@/utils/api/ApiResponse.js";
+import { globalRateLimiter } from "@/middlewares/rate-limit.middleware.js";
 
 const app = express();
 
-// // Security Headers
+// Security Headers
 app.use(helmet());
 
-// // Logging
+// Rate Limiting
+app.use(globalRateLimiter);
+
+// Logging
 app.use(morgan("dev"));
 
 app.use(
@@ -43,18 +48,20 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/health-check", (req: Request, res: Response) => {
-  res.send("Server is running! ✅");
+app.get("/health", (_req: Request, res: Response) => {
+  ApiResponse.success(res, "Server is running! ✅");
 });
 
-// Routes
-
+// API Routes
 import userRouter from "./routes/user.routes.js"; // Example Usage
+app.use("/api/v1/users", userRouter); // Example Usage
 
-// Api Routes
+// 404 Handler
+app.use((_req: Request, res: Response) => {
+  ApiResponse.error(res, "Route not found", 404);
+});
 
-app.use("/api/users", userRouter); // Example Usage
-
+// Error Handling
 app.use(errorMiddleware);
 
 export default app;

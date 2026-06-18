@@ -41,7 +41,11 @@
     // "noUncheckedSideEffectImports": true,
     // "moduleDetection": "force",
     // "ignoreDeprecations": "6.0",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": ["src/**/*", "test/**/*"],
   "exclude": ["node_modules", "dist", "build", "coverage"]
