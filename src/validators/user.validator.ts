@@ -8,5 +8,5 @@ export const CreateUserSchema = z.object({
 
 export const UpdateUserSchema = CreateUserSchema.partial();
 
-export type CreateUserType = z.infer<typeof CreateUserSchema>;
-export type UpdateUserType = z.infer<typeof UpdateUserSchema>;
+export type CreateUserInput = z.infer<typeof CreateUserSchema>;
+export type UpdateUserInput = z.infer<typeof UpdateUserSchema>;
